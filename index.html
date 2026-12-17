@@ -1,4 +1,39 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Chapel Radar · Ape Church</title>
+
+<style>
+#profiles button[data-name]::before{border-radius:50%;top:50%;transform:translateY(-50%)}
+#profiles button[data-name]{padding-left:78px;min-height:82px}
+#profiles img.modpic{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #14101f,0 0 0 4px var(--ring,#c7aaff)}
+#profiles [data-name=bread]{--ring:#ffc18d}#profiles [data-name=impinity]{--ring:#89e5cc}
+#grid .row i{position:relative;overflow:hidden;border-radius:50%;flex:none}#grid i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:960px){#profiles button[data-name]{padding:68px 4px 12px;text-align:center}#profiles button[data-name]::before{display:grid;top:34px;left:50%;transform:translate(-50%,-50%)}#profiles img.modpic{top:34px;left:50%;transform:translate(-50%,-50%);width:44px;height:44px}#profiles button[data-name] span{float:none;display:block;margin:0 auto 4px;width:fit-content}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const pictures={
+  "nestatone": "https://pbs.twimg.com/profile_images/2094775255352954880/QvGFtiVZ_400x400.jpg",
+  "_itsyaboibread": "https://pbs.twimg.com/profile_images/2103084241634648064/NCvOXzSV_400x400.jpg",
+  "impinity": "https://pbs.twimg.com/profile_images/2127509981784313856/KdM1iN9O_400x400.jpg",
+  "apechurch": "https://pbs.twimg.com/profile_images/1933430315093274628/A_mllbiZ_400x400.jpg",
+  "nft_dee": "https://pbs.twimg.com/profile_images/2128901901810831361/SphsCLQD_400x400.jpg",
+  "6ixgod": "https://pbs.twimg.com/profile_images/2114195221613522944/RdfVPB-5_400x400.jpg"
+};
+ function paint(){
+  for(const box of document.querySelectorAll('#profiles button, #grid .row i')){
+   const mod=box.matches('button');
+   const handle=(mod?box.querySelector('small'):box.parentElement.querySelector('strong')).textContent.slice(1).toLowerCase();
+   if(!Object.hasOwn(pictures,handle)||box.dataset.painted)continue;
+   box.dataset.painted='1';
+   const photo=new Image();photo.alt='';photo.referrerPolicy='no-referrer';
+   if(mod)photo.className='modpic';
+   photo.onload=()=>box.append(photo);photo.src=pictures[handle];
+  }
+ }
+ const watcher=new MutationObserver(paint);
+ for(const id of ['profiles','grid'])watcher.observe(document.getElementById(id),{childList:true});
+ paint();
+});
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0d0d13;color:#f8f7ff;font:16px/1.5 system-ui}main,header{width:min(1100px,92%);margin:auto}header,nav,section,footer,.row{display:flex;align-items:center;gap:12px}header{height:80px}strong{font-size:20px;letter-spacing:-.7px}button,a,select{cursor:pointer;text-decoration:none;font:600 14px system-ui;border:1px solid #343440;color:inherit;background:#20202b;border-radius:10px;padding:11px 15px}button:hover,a:hover,select:hover{border-color:#bea1ff}header button,select,footer a{margin-left:auto}b{color:#cfbaff;font-size:13px;letter-spacing:1.6px}small,time,p{color:#b8b6ca}section{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(110deg,#241c3f,#362161 73%,#25194b);border:1px solid #54417c;border-radius:20px;padding:32px;margin:10px 0 25px}section svg{position:absolute;right:0;z-index:-1;width:400px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;margin:4px 0}section p{margin:0;color:#ded6f4}nav{flex-wrap:wrap;margin-bottom:20px}nav button{border-radius:30px;background:none;color:#c5c2d1}.active,footer a{background:#c4abff;color:#1d1035;border-color:transparent}#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:#181820;border:1px solid #30303b;border-radius:17px;padding:23px;display:flex;flex-direction:column}i{display:grid;place-items:center;background:#483177;color:#e7dfff;width:43px;height:43px;border-radius:50%;font:bold 17px system-ui}.row button{margin-left:auto;background:none;padding:8px}h2{font-size:22px;letter-spacing:-.6px;margin:19px 0 6px}p{margin:0 0 24px}footer{border-top:1px solid #30303b;padding-top:16px;margin-top:auto}aside{margin:30px 0 60px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}aside small{width:100%}time{font-size:14px}svg{vertical-align:middle}@media(max-width:800px){section svg{opacity:.24}#grid{grid-template-columns:1fr}section,article{padding:19px}nav{gap:6px}nav button,select{padding:9px}select{margin:0}header small{display:none}}
 
