@@ -1,0 +1,55 @@
+name: Chapel Radar
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, server.mjs, .github/workflows/radar.yml]
+permissions:
+  contents: read
+concurrency:
+  group: chapel-radar-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.feed.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Generate public 24-hour feed
+        id: feed
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          if [ -z "$X_BEARER_TOKEN" ]; then
+            echo '::notice::No X token configured. Keeping the existing board.'
+            exit 0
+          fi
+          mkdir public
+          cp index.html public/
+          node --input-type=module <<'NODE'
+          import {load} from './server.mjs';
+          import {writeFileSync} from 'node:fs';
+          const data = await load(process.env.X_BEARER_TOKEN);
+          writeFileSync('public/feed.json', JSON.stringify(data));
+          NODE
+          echo 'ready=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.feed.outputs.ready == 'true'
+        with:
+          path: public
+  publish:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/deploy-pages@v4
