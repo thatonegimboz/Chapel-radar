@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 const mods={thatone:'nestatone',bread:'_itsyaboibread',impinity:'impinity'}
 export async function load(token,request=fetch){
- const start_time=new Date(Date.now()-48*3600000).toISOString()
+ const start_time=new Date(Date.now()-24*3600000).toISOString()
  async function search(query,all=false){
   const params=new URLSearchParams({query,start_time,max_results:'100',expansions:'author_id','tweet.fields':'referenced_tweets,public_metrics,created_at','user.fields':'username'})
   const result=[]
@@ -23,9 +23,9 @@ export async function load(token,request=fetch){
   }
   throw Error('Incomplete reply history')
  }
- const candidates=await search('(from:apechurch OR @apechurch OR "ape church" OR gimboz OR from:apechurchclips) -is:retweet')
+ const candidates=await search('(from:apechurch OR apechurch OR #apechurch OR @apechurch OR "ape church" OR gimboz OR #gimboz OR url:ape.church OR from:apechurchclips) -is:retweet')
  const replies={thatone:[],bread:[],impinity:[]}
- const score=t=>(t.text.includes('?')?8:0)+(t.user.toLowerCase()==='apechurch'?3:0)+Math.min(4,t.public_metrics?.reply_count||0)-(Date.now()-Date.parse(t.created_at))/7200000
+ const score=t=>(t.text.includes('?')?8:0)+(t.user.toLowerCase()==='apechurch'?0:3)+Math.min(4,t.public_metrics?.reply_count||0)-(Date.now()-Date.parse(t.created_at))/7200000
  const posts=candidates.filter(t=>!Object.values(mods).includes(t.user.toLowerCase())&&!/giveaway|airdrop|follow and|referral|seed phrase|recover funds|dm me|wallet support/i.test(t.text))
  .sort((a,b)=>score(b)-score(a)).slice(0,30).map(t=>{
  const event=/bingo|chapel|tournament|stream|freeroll|event/i.test(t.text),partner=/quirkies|otheregg|partner|collab/i.test(t.text)
