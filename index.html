@@ -10,7 +10,7 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const pictures={"justmerc":"https://pbs.twimg.com/profile_images/2121042937614082049/-5_iPpxb_normal.jpg","otheregggenesis":"https://pbs.twimg.com/profile_images/1889726010133716992/SBi--0eR_normal.jpg","valeriekates_":"https://pbs.twimg.com/profile_images/2127094149761658880/1A4PRU8F_normal.jpg","moonlyght_eth":"https://pbs.twimg.com/profile_images/1883929510900375552/1eTD_-gW_normal.jpg",
+ const pictures={"zombierob333":"https://pbs.twimg.com/profile_images/2124186708996485120/HdWmKAdk_normal.jpg","balloonsonape":"https://pbs.twimg.com/profile_images/2116219809784266752/dVPFtqYt_normal.jpg","apechurchclips":"https://pbs.twimg.com/profile_images/2126390613461413889/eQKeci2l_normal.jpg","justmerc":"https://pbs.twimg.com/profile_images/2121042937614082049/-5_iPpxb_normal.jpg","otheregggenesis":"https://pbs.twimg.com/profile_images/1889726010133716992/SBi--0eR_normal.jpg","valeriekates_":"https://pbs.twimg.com/profile_images/2127094149761658880/1A4PRU8F_normal.jpg","moonlyght_eth":"https://pbs.twimg.com/profile_images/1883929510900375552/1eTD_-gW_normal.jpg",
   "nestatone": "https://pbs.twimg.com/profile_images/2094775255352954880/QvGFtiVZ_400x400.jpg",
   "_itsyaboibread": "https://pbs.twimg.com/profile_images/2103084241634648064/NCvOXzSV_400x400.jpg",
   "impinity": "https://pbs.twimg.com/profile_images/2127509981784313856/KdM1iN9O_400x400.jpg",
@@ -64,19 +64,94 @@ header{height:76px}header small{margin-right:auto}section{background:#211841;bor
 <div id="profiles"></div><div class="tools"><strong id="heading">Your posts</strong><input id="search" type="search" placeholder="Search posts or @handles" aria-label="Search posts"></div><nav id="tabs"></nav><div id="grid"></div><aside><strong>Search the last 24 hours on X</strong><div id="links" class="row" style="flex-wrap:wrap"></div><small>Manual marks and bookmarks are saved per profile on this device. X sync checks direct public replies only. Read the thread first and skip questions already answered.</small></aside></main>
 <script>
 let posts=[
-["Justmerc","2133597681666666892","Community","Merc suggests knockout bounties","Merc tagged three players under the Quirkies announcement. Ask who else should be on the list. It’s a suggestion, not an event rule."],
-["apechurch","2133596749319278904","Events","Quirkies and Gimboz this Saturday","Check for questions from first-time participants about the 11 AM ET start."],
-["valeriekates_","2133313364285968650","Community","Valerie reacts to the Tidera preview","Ask which detail in the clip caught her eye."],
-["OtherEggGenesis","2133296491414651000","Partners","Tidera guide ahead of launch","The team mentioned a guide for Brood Moon. Check for an update before answering mechanics questions."],
-["Moonlyght_eth","2133309152935993440","Community","Moonlyght joins the reveal thread","Follow the conversation about the collaboration and ask what went into the preview."],
-['NFT_Dee','2133303695513460747','Community','What’s Moonlyght working on?','NFT_Dee is guessing who’s behind the new release. Ask what caught their eye in the teaser and leave unannounced details open.'],
-['apechurch','2133279160181411859','Partners','Ape Church checks in with Quirkies','The team tagged Quirkies with a question. Look for holders sharing their predictions and ask which detail gave them the idea.'],
-['apechurch','2133302522597286383','Partners','Tidera: Brood Moon reveal','Other Egg Genesis is part of the announcement. Check the replies for questions about the collaboration and point readers to confirmed details.'],
-['apechurch','2133276727581560921','Community','The mystery teaser','People are trying to decode the announcement. Compare two guesses from the thread or ask which clue everyone missed.'],
+ [
+  "Moonlyght_eth",
+  "2133705038828626335",
+  "Partners",
+  "Tidera gets an interface update",
+  "Moonlyght says the interface changed after launch. Ask which screen still feels confusing and what device they used."
+ ],
+ [
+  "ZombieRob333",
+  "2133694791372169610",
+  "Community",
+  "Zombie spotted golden eggs",
+  "Moonlyght followed up about an update. Ask Zombie what feels different since the first session."
+ ],
+ [
+  "balloonsonape",
+  "2133691959822684378",
+  "Community",
+  "Balloons gives the team a shoutout",
+  "Moonlyght called Balloons an inspiration. Ask which visual detail caught their eye."
+ ],
+ [
+  "apechurch",
+  "2133760894098104333",
+  "Events",
+  "Soma stream recap",
+  "Ask viewers for a timestamp for the funniest chat reaction. Check the replay before sharing a clip."
+ ],
+ [
+  "Moonlyght_eth",
+  "2133672607471788050",
+  "Partners",
+  "The Brood Moon guide is out",
+  "Use this thread for questions about how the pets hatch. Point to the relevant section if someone is stuck."
+ ],
+ [
+  "apechurch",
+  "2133690181865934944",
+  "Community",
+  "Brood Moon launch feedback",
+  "Look for unanswered questions under the reveal. Moonlyght has since posted a guide and an interface update."
+ ],
+ [
+  "apechurchclips",
+  "2133666953416024470",
+  "Events",
+  "Blizzard Blitz with 6IXGOD and Thatone",
+  "The clip features the Crystal Cavern bonus. Ask who caught the reaction live."
+ ],
+ [
+  "6IXGOD",
+  "2133640766379741218",
+  "Events",
+  "Church Games highlights",
+  "Multiplier Chase and Banana Wheel were on the stream. Ask which moment viewers would clip for the recap."
+ ],
+ [
+  "OtherEggGenesis",
+  "2133686334338556222",
+  "Partners",
+  "OtherEgg shares the launch",
+  "Look for questions from OtherEgg holders visiting the Chapel for the first time."
+ ],
+ [
+  "Moonlyght_eth",
+  "2133707201986564587",
+  "Community",
+  "Moonlyght hints at leaderboard rewards",
+  "Ask what players would like to see tracked. No reward schedule is confirmed in this post."
+ ],
+ [
+  "Justmerc",
+  "2133597681666666892",
+  "Community",
+  "Merc suggests knockout bounties",
+  "Merc tagged three players. Who else would make the list? This is a suggestion, not a tournament rule."
+ ],
+ [
+  "apechurch",
+  "2133596749319278904",
+  "Events",
+  "Quirkies and Gimboz on Saturday",
+  "Check for questions about the 11 AM ET start. The official registration link is in the thread."
+ ]
 ]
 const el=id=>document.getElementById(id),date=p=>Number(BigInt(p[1])>>22n)+1288834974657
 const profiles={thatone:"Nestatone",bread:"_itsyaboibread",impinity:"Impinity"}
-let who=localStorage.getItem('mod'),tab='Inbox',sort='Newest first',auto={}
+let who=localStorage.getItem('mod'),tab='Inbox',sort='Newest first',auto={"thatone":["2133597681666666892"],"bread":["2133666953416024470"],"impinity":["2133666953416024470"]}
 if(!Object.hasOwn(profiles,who))who='thatone'
 const read=(kind,name=who)=>new Set(JSON.parse(localStorage.getItem(kind+':'+name)||(kind==='saved'&&name==='thatone'?localStorage.getItem('radar'):null)||'[]'))
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -109,7 +184,7 @@ async function sync(){
  let data=await r.json();if(!data.at)throw Error()
  if(last!==data.at){posts=data.posts;auto=data.replies;last=data.at;render()}
  el('status').textContent='Last 24 hours · '+(data.stale||Date.now()-last>3900000?'Sync delayed · ':'30 min sync · ')+'Last checked '+new Date(last).toLocaleString()
- }catch{el('status').textContent=last?'Offline · Last checked '+new Date(last).toLocaleString():'Last 24 hours · Handpicked · Replies unverified'}
+ }catch{el('status').textContent=last?'Offline · Last checked '+new Date(last).toLocaleString():'Last 24 hours · Handpicked · Some replies verified'}
 }
 if(location.protocol==='file:')el('share').hidden=true
 el('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);el('share').textContent='Link copied';setTimeout(()=>el('share').textContent='Share board ↗',1800)}catch{prompt('Copy board link',location.href)}}
